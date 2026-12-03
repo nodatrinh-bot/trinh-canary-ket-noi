@@ -293,6 +293,40 @@
       font-weight: 600;
       display: none;
     }
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 12px;
+    }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(235, 197, 94, 0.42);
+      background: rgba(5, 29, 20, 0.78);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(244, 213, 123, 0.16);
+    }
+    .field-input::placeholder { color: #8FAEA0; }
+    .form-err {
+      color: #FCA5A5;
+      font-size: 13px;
+      display: none;
+    }
 
     footer {
       text-align: center;
@@ -377,8 +411,10 @@
   <script>
     const PAGE_ID = "61564885356124";
     const ZALO_URL = "https://zalo.me/0906885584";
+    // Link Google Apps Script Web App (/exec) chạy 24/7 trên đám mây Google (không cần bật máy chủ ở nhà)
+    const GOOGLE_SHEET_WEBAPP_URL = "";
     const chatLog = document.getElementById("chat-log");
-    const answers = { background: "", priority: "", readiness: "" };
+    const answers = { background: "", priority: "", readiness: "", name: "", phone: "", email: "" };
 
     function appendBot(html) {
       const div = document.createElement("div");
@@ -458,7 +494,7 @@
       const opts = document.createElement("div");
       opts.className = "opts";
       [
-        "Sẵn sàng tìm hiểu gói khởi động hệ thống 26 triệu nếu thấy rõ pháp lý & chính sách",
+        "Sẵn sàng tìm hiểu 1 trong 3 gói khởi động hệ thống 5,5 triệu, 11 triệu, 26 triệu nếu thấy rõ pháp lý & chính sách",
         "Muốn trao đổi trực tiếp 1:1 với Trinh về bài toán dòng tiền & lộ trình trước",
         "Đang tìm hiểu thêm — muốn xem trước kết quả thực tế của team"
       ].forEach(label => {
@@ -469,20 +505,91 @@
           opts.remove();
           answers.readiness = label;
           appendUser(label);
-          setTimeout(showFinalResult, 260);
+          setTimeout(showContactForm, 240);
         };
         opts.appendChild(b);
       });
       box.appendChild(opts);
     }
 
+    function showContactForm() {
+      const box = appendBot(
+        `<strong>Bước cuối:</strong> Để Trinh gửi tặng bạn bộ quà tặng (<strong>Ebook 14 ngày thực chiến, sách Lối Đi Mới - EMC, khóa 7 ngày AI Agent</strong>) &amp; gọi tư vấn 1:1 sớm nhất, anh/chị điền nhanh thông tin nhé:
+        <form id="lead-form" class="lead-form">
+          <div>
+            <label class="field-label" for="inp-name">Họ và tên *</label>
+            <input id="inp-name" class="field-input" type="text" placeholder="Ví dụ: Nguyễn Lan Anh" required />
+          </div>
+          <div>
+            <label class="field-label" for="inp-phone">Số điện thoại / Zalo *</label>
+            <input id="inp-phone" class="field-input" type="tel" placeholder="Ví dụ: 0901 234 567" required />
+          </div>
+          <div>
+            <label class="field-label" for="inp-email">Email nhận tài liệu</label>
+            <input id="inp-email" class="field-input" type="email" placeholder="Ví dụ: tenban@gmail.com (không bắt buộc)" />
+          </div>
+          <div id="form-err" class="form-err">Vui lòng nhập đầy đủ Họ tên và Số điện thoại / Zalo hợp lệ nhé ạ.</div>
+          <button id="submit-lead-btn" type="submit" class="btn-primary" style="justify-content:center;width:100%;">📩 Lưu Thông Tin &amp; Kết Nối Ngay</button>
+        </form>`
+      );
+
+      const form = document.getElementById("lead-form");
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("inp-name").value.trim();
+        const phoneVal = document.getElementById("inp-phone").value.trim();
+        const emailVal = document.getElementById("inp-email").value.trim();
+        const errBox = document.getElementById("form-err");
+
+        if (!nameVal || phoneVal.replace(/\D/g, "").length < 9) {
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+
+        answers.name = nameVal;
+        answers.phone = phoneVal;
+        answers.email = emailVal;
+
+        const submitBtn = document.getElementById("submit-lead-btn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang ghi nhận thông tin...";
+
+        if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.trim() !== "") {
+          try {
+            await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+              method: "POST",
+              mode: "no-cors",
+              keepalive: true,
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                name: answers.name,
+                phone: answers.phone,
+                email: answers.email,
+                background: answers.background,
+                priority: answers.priority,
+                readiness: answers.readiness,
+                source: window.location.hostname || "LandingPage"
+              })
+            });
+          } catch (err) {}
+        }
+
+        form.remove();
+        appendUser(`${answers.name} · ${answers.phone}${answers.email ? " · " + answers.email : ""}`);
+        setTimeout(showFinalResult, 220);
+      };
+    }
+
     function showFinalResult() {
       const summaryMsg =
-`Chào Trinh Canary, mình vừa hoàn thành khảo sát trên Landing Page:
+`Chào Trinh Canary, mình vừa đăng ký trên Landing Page:
+• Họ tên: ${answers.name}
+• SĐT / Zalo: ${answers.phone}${answers.email ? `\n• Email: ${answers.email}` : ""}
 • Xuất phát điểm: ${answers.background}
 • Ưu tiên nhất: ${answers.priority}
 • Mức sẵn sàng: ${answers.readiness}
-Nhờ Trinh chia sẻ thêm chi tiết để mình trao đổi 1:1 nhé!`;
+Nhờ Trinh gửi tài liệu và trao đổi 1:1 nhé!`;
 
       const encodedMsg = encodeURIComponent(summaryMsg);
       const mMeUrl = `https://m.me/${PAGE_ID}?text=${encodedMsg}`;
