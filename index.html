@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinh Canary • Hợp Tác Xây Hệ Thống Kinh Doanh Bền Vững</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #051D14;
+      --bg-card: rgba(255, 255, 255, 0.055);
+      --border: rgba(235, 197, 94, 0.28);
+      --gold: #F4D57B;
+      --gold-deep: #C8972E;
+      --text: #F4F7F5;
+      --muted: #C6DCD2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(235, 197, 94, 0.14), transparent 45%),
+                  linear-gradient(170deg, #07291C 0%, #03130D 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(235, 197, 94, 0.14);
+      border: 1px solid rgba(235, 197, 94, 0.55);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .hero-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .hero-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .hero-point span.chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(235, 197, 94, 0.22);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F6DC8D 0%, #C8972E 100%);
+      color: #062117;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .portrait-wrap {
+      text-align: center;
+    }
+    .portrait-wrap img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 22px;
+      border: 2px solid rgba(235, 197, 94, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      object-fit: cover;
+    }
+    .portrait-cap {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .portrait-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 3 Pillars */
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .section-title span { color: var(--gold); }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .card-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Interactive Auto-Responder Quiz Box */
+    .bot-box {
+      background: linear-gradient(155deg, rgba(16, 62, 44, 0.72), rgba(4, 24, 16, 0.92));
+      border: 2px solid #EBC55E;
+      border-radius: 26px;
+      padding: 30px 26px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      margin-bottom: 28px;
+    }
+    .bot-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(235, 197, 94, 0.25);
+    }
+    .bot-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 10px #22C55E;
+      flex-shrink: 0;
+    }
+    .bot-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .bot-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      max-width: 90%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 18px;
+      border-radius: 18px 18px 18px 4px;
+      font-size: 15px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      max-width: 85%;
+      background: linear-gradient(135deg, rgba(235, 197, 94, 0.25), rgba(200, 151, 46, 0.2));
+      border: 1px solid rgba(235, 197, 94, 0.55);
+      padding: 12px 18px;
+      border-radius: 18px 18px 4px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFF7DE;
+    }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(235, 197, 94, 0.35);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover {
+      background: rgba(235, 197, 94, 0.18);
+      border-color: var(--gold);
+    }
+    .result-card {
+      margin-top: 14px;
+      background: rgba(5, 29, 20, 0.85);
+      border: 1.5px solid #22C55E;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .result-card h4 {
+      color: #86EFAC;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .result-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-secondary {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copied-toast {
+      font-size: 13px;
+      color: #86EFAC;
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #9BB8AC;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 22px; text-align: left; }
+      .portrait-wrap { order: -1; }
+      .portrait-wrap img { max-width: 190px; }
+      h1 { font-size: 27px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="pill">TRINH CANARY • HỆ THỐNG BỀN VỮNG</div>
+        <h1>Tìm Bến Đỗ Pháp Lý 20 Năm &amp; <span>Xây Hệ Thống Dòng Tiền</span> Bằng Công Cụ AI</h1>
+        <p class="hero-sub">
+          Dành riêng cho anh/chị đã có tư duy kinh doanh, từng làm hệ thống hoặc đang tìm mô hình bền vững không lo đứt gãy thị trường.
+        </p>
+        <div class="hero-points">
+          <div class="hero-point"><span class="chk">✓</span><span>Nền tảng doanh nghiệp Việt Nam pháp lý vững vàng 20 năm — không lo rút phép đột ngột</span></div>
+          <div class="hero-point"><span class="chk">✓</span><span>Dược liệu sinh học công nghệ độc quyền &amp; Mỹ phẩm thiên nhiên cao cấp</span></div>
+          <div class="hero-point"><span class="chk">✓</span><span>Chuyển giao bộ công cụ AI xây 2 Fanpage tự động hút đối tác (không cần chạy mời 1-1)</span></div>
+        </div>
+        <a href="#auto-assistant" class="btn-primary">Kiểm Tra Mức Độ Phù Hợp (30 Giây) 👇</a>
+      </div>
+
+      <div class="portrait-wrap">
+        <img id="mentor-photo" src="trinh-canary.jpg" alt="Trinh Canary" onerror="this.style.display='none'" />
+        <div class="portrait-cap">Trinh Canary</div>
+        <div class="portrait-sub">10 năm ngành dược · Dẫn dắt xây kênh &amp; hệ thống</div>
+      </div>
+    </section>
+
+    <!-- 3 PILLARS -->
+    <h2 class="section-title">Vì Sao Nhiều Thủ Lĩnh Chọn <span>Chuyển Hướng Về Đây?</span></h2>
+    <div class="pillars-grid">
+      <div class="card">
+        <div class="card-num">01 • AN TOÀN DÀI HẠN</div>
+        <h3>Pháp Lý 20 Năm Minh Bạch</h3>
+        <p>Không còn nỗi lo xây đội nhóm 3–5 năm rồi mất trắng khi đối tác nước ngoài đóng cửa hoặc rút khỏi Việt Nam.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02 • SẢN PHẨM ĐỘC QUYỀN</div>
+        <h3>Dược Liệu Sinh Học &amp; Sắc Đẹp</h3>
+        <p>Công nghệ sinh học độc quyền cùng mỹ phẩm thiên nhiên cao cấp — nhu cầu tái tiêu dùng thật mỗi tháng.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03 • ĐÒN BẨY CÔNG NGHỆ</div>
+        <h3>Nhóm Học Xây Kênh AI</h3>
+        <p>Vào hệ thống được đào tạo bài bản cách dùng AI làm video &amp; xây Fanpage thu hút F1 tự động, không tốn tiền quảng cáo.</p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE AUTO-REPLY ASSISTANT -->
+    <section id="auto-assistant" class="bot-box">
+      <div class="bot-header">
+        <div class="bot-dot"></div>
+        <div>
+          <h2>Trợ Lý Trả Lời Tự Động – Kết Nối Trực Tiếp Trinh Canary</h2>
+          <p>Trả lời nhanh 3 câu để hệ thống gợi ý lộ trình đúng với kinh nghiệm &amp; mục tiêu của bạn</p>
+        </div>
+      </div>
+
+      <div id="chat-log" class="chat-log"></div>
+    </section>
+
+    <footer>
+      Trinh Canary • Xây Hệ Thống Bền Vững &nbsp;|&nbsp; Kết nối trực tiếp qua Facebook Messenger hoặc Zalo: 090 688 55 84
+    </footer>
+  </div>
+
+  <script>
+    const MESSENGER_URL = "https://www.facebook.com/messages/t/61564885356124";
+    const chatLog = document.getElementById("chat-log");
+    const answers = { background: "", priority: "", readiness: "" };
+
+    function appendBot(html) {
+      const div = document.createElement("div");
+      div.className = "msg-bot";
+      div.innerHTML = html;
+      chatLog.appendChild(div);
+      return div;
+    }
+
+    function appendUser(text) {
+      const div = document.createElement("div");
+      div.className = "msg-user";
+      div.textContent = text;
+      chatLog.appendChild(div);
+    }
+
+    function startStep1() {
+      chatLog.innerHTML = "";
+      const box = appendBot(
+        `<strong>Chào anh/chị! 👋</strong> Mình là trợ lý tự động của <strong>Trinh Canary</strong>.<br/>
+        <strong>Câu 1/3:</strong> Hiện tại nền tảng của anh/chị đang ở giai đoạn nào?`
+      );
+      const opts = document.createElement("div");
+      opts.className = "opts";
+      [
+        "Đã từng làm hệ thống (hoặc đội nhóm cũ bị dừng/biến động) — đang tìm bến đỗ mới",
+        "Đang kinh doanh / làm ngành Dược - Spa - Làm đẹp muốn mở rộng dòng tiền",
+        "Đang làm công / làm văn phòng — muốn xây nguồn thu nhập thứ 2 bài bản",
+        "Mẹ bỉm sữa / nội trợ — muốn chủ động tài chính tại nhà, không bỏ con nhỏ",
+        "Đang buôn bán nhỏ / kinh doanh online — muốn có hệ thống tự động, đỡ vất vả ôm hàng",
+        "Người mới muốn khởi nghiệp hệ thống bài bản từ con số 0"
+      ].forEach(label => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = label;
+        b.onclick = () => {
+          opts.remove();
+          answers.background = label;
+          appendUser(label);
+          setTimeout(startStep2, 220);
+        };
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+    }
+
+    function startStep2() {
+      const box = appendBot(
+        `Rất tuyệt ạ! 🌿<br/>
+        <strong>Câu 2/3:</strong> Điều anh/chị quan tâm và ưu tiên nhất lúc này là gì?`
+      );
+      const opts = document.createElement("div");
+      opts.className = "opts";
+      [
+        "Pháp lý 20 năm bền vững + chính sách thu nhập rõ ràng để xây đội nhóm lâu dài",
+        "Sản phẩm dược liệu sinh học công nghệ độc quyền & mỹ phẩm thiên nhiên cao cấp",
+        "Được học & chuyển giao bộ công cụ AI xây kênh tự động hút F1"
+      ].forEach(label => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = label;
+        b.onclick = () => {
+          opts.remove();
+          answers.priority = label;
+          appendUser(label);
+          setTimeout(startStep3, 220);
+        };
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+    }
+
+    function startStep3() {
+      const box = appendBot(
+        `<strong>Câu 3/3:</strong> Để khởi động trọn bộ hệ thống (trải nghiệm sản phẩm chiến lược + nhận chuyển giao quy trình xây kênh), mức sẵn sàng của anh/chị hiện tại?`
+      );
+      const opts = document.createElement("div");
+      opts.className = "opts";
+      [
+        "Sẵn sàng tìm hiểu gói khởi động hệ thống 26 triệu nếu thấy rõ pháp lý & chính sách",
+        "Muốn trao đổi trực tiếp 1:1 với Trinh về bài toán dòng tiền & lộ trình trước",
+        "Đang tìm hiểu thêm — muốn xem trước kết quả thực tế của team"
+      ].forEach(label => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = label;
+        b.onclick = () => {
+          opts.remove();
+          answers.readiness = label;
+          appendUser(label);
+          setTimeout(showFinalResult, 260);
+        };
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+    }
+
+    function showFinalResult() {
+      const summaryMsg =
+`Chào Trinh Canary, mình vừa hoàn thành khảo sát trên Landing Page:
+• Xuất phát điểm: ${answers.background}
+• Ưu tiên nhất: ${answers.priority}
+• Mức sẵn sàng: ${answers.readiness}
+Nhờ Trinh chia sẻ thêm chi tiết để mình trao đổi 1:1 nhé!`;
+
+      const box = appendBot(
+        `✅ <strong>Hệ thống đã ghi nhận hồ sơ của anh/chị!</strong>
+        <div class="result-card">
+          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để Trinh đọc thông tin &amp; hẹn trao đổi 1:1</h4>
+          <p>Bấm nút vàng bên dưới — nội dung tóm tắt nhu cầu của anh/chị đã được <strong>tự động copy sẵn</strong> để dán vào Messenger gửi Trinh ngay (sau đó Trinh sẽ chủ động alo và hướng dẫn sang Zalo + Nhóm học xây kênh ạ).</p>
+          <div class="action-row">
+            <button id="go-msg-btn" class="btn-primary">💬 Mở Messenger Kết Nối Trinh Ngay</button>
+            <button id="reset-btn" class="btn-secondary">Làm lại</button>
+            <span id="copied-toast" class="copied-toast">✓ Đã copy sẵn tin nhắn!</span>
+          </div>
+        </div>`
+      );
+
+      document.getElementById("go-msg-btn").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(summaryMsg);
+          document.getElementById("copied-toast").style.display = "inline";
+        } catch (e) {}
+        window.open(MESSENGER_URL, "_blank");
+      };
+      document.getElementById("reset-btn").onclick = startStep1;
+    }
+
+    startStep1();
+  </script>
+</body>
+</html>
