@@ -409,7 +409,7 @@
   </div>
 
   <script>
-    const PAGE_ID = "61564885356124";
+    const PAGE_ID = "408994682298882";
     // Link Google Apps Script Web App (/exec) chạy 24/7 trên đám mây Google (không cần bật máy chủ ở nhà)
     const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw1fzkSD3iF-RMN86NV-RpRQfcYtJWIE4tlA8hD-nm4XJpYT1IG2nFK2F6TDLnVlTK-/exec";
     const chatLog = document.getElementById("chat-log");
@@ -597,39 +597,27 @@ Nhờ Trinh gửi tài liệu và trao đổi 1:1 nhé!`;
       const box = appendBot(
         `✅ <strong>Hệ thống đã ghi nhận hồ sơ của anh/chị!</strong>
         <div class="result-card">
-          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để nhận bộ 3 quà tặng &amp; trao đổi 1:1</h4>
-          <p>Bấm nút vàng bên dưới để mở thẳng <strong>ứng dụng Messenger</strong> (tin nhắn tóm tắt đã được <strong>tự động copy sẵn</strong>) — hệ thống sẽ tự động chào và gửi bạn bộ <strong>3 quà tặng</strong> qua Messenger ngay nhé!</p>
+          <h4>Bước cuối cùng: Mở Messenger &amp; bấm GỬI để nhận ngay bộ 3 quà tặng</h4>
+          <p>Bấm nút vàng bên dưới để mở thẳng <strong>Messenger của Trinh Canary</strong> (tin nhắn đã soạn sẵn). Khi vào khung chat, anh/chị nhớ bấm nút <strong>Gửi (Send)</strong> để hệ thống tự động gửi ngay bộ <strong>3 quà tặng</strong> nhé!</p>
           <div class="action-row">
-            <a id="go-msg-btn" class="btn-primary" href="${mMeUrl}">💬 Mở Messenger Nhận Quà &amp; Kết Nối Ngay</a>
+            <a id="go-msg-btn" class="btn-primary" href="${mMeUrl}" target="_top">💬 Mở Messenger Nhận Quà &amp; Kết Nối Ngay</a>
             <button id="reset-btn" class="btn-secondary" type="button">Làm lại</button>
             <span id="copied-toast" class="copied-toast">✓ Đã copy sẵn tin nhắn!</span>
           </div>
+          <p style="margin-top:12px;margin-bottom:0;font-size:12.5px;color:#A7C4B7;">
+            💡 Nếu mở từ Zalo/TikTok bị hỏi đăng nhập Facebook, bấm dấu <strong>⋯</strong> góc trên chọn <em>Mở bằng trình duyệt</em> hoặc bấm <a href="${nativeMessengerUrl}" style="color:#F4D57B;font-weight:700;">Mở nhanh App Messenger</a>.
+          </p>
         </div>`
       );
 
       const goBtn = document.getElementById("go-msg-btn");
-      goBtn.onclick = (e) => {
+      goBtn.onclick = () => {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(summaryMsg).catch(() => {});
           }
           document.getElementById("copied-toast").style.display = "inline";
         } catch (err) {}
-
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-          e.preventDefault();
-          // Wake native Messenger app directly to avoid Facebook In-App Browser login screen
-          window.location.href = nativeMessengerUrl;
-          setTimeout(() => {
-            if (!document.hidden) {
-              window.location.href = mMeUrl;
-            }
-          }, 900);
-        } else {
-          goBtn.setAttribute("target", "_blank");
-          goBtn.setAttribute("rel", "noopener");
-        }
       };
       document.getElementById("reset-btn").onclick = startStep1;
     }
