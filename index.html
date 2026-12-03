@@ -404,13 +404,12 @@
     </section>
 
     <footer>
-      Trinh Canary • Xây Hệ Thống Bền Vững &nbsp;|&nbsp; Kết nối trực tiếp qua Facebook Messenger hoặc Zalo: 090 688 55 84
+      Trinh Canary • Xây Hệ Thống Bền Vững &nbsp;|&nbsp; Kết nối trực tiếp qua Facebook Messenger
     </footer>
   </div>
 
   <script>
     const PAGE_ID = "61564885356124";
-    const ZALO_URL = "https://zalo.me/0906885584";
     // Link Google Apps Script Web App (/exec) chạy 24/7 trên đám mây Google (không cần bật máy chủ ở nhà)
     const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw1fzkSD3iF-RMN86NV-RpRQfcYtJWIE4tlA8hD-nm4XJpYT1IG2nFK2F6TDLnVlTK-/exec";
     const chatLog = document.getElementById("chat-log");
@@ -598,11 +597,10 @@ Nhờ Trinh gửi tài liệu và trao đổi 1:1 nhé!`;
       const box = appendBot(
         `✅ <strong>Hệ thống đã ghi nhận hồ sơ của anh/chị!</strong>
         <div class="result-card">
-          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để nhận quà &amp; trao đổi 1:1</h4>
-          <p>Bấm nút vàng bên dưới để mở thẳng <strong>ứng dụng Messenger</strong> (tin nhắn tóm tắt đã được <strong>tự động copy sẵn</strong>). Hoặc bấm nút Zalo nếu tiện trao đổi trực tiếp qua Zalo ạ.</p>
+          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để nhận bộ 3 quà tặng &amp; trao đổi 1:1</h4>
+          <p>Bấm nút vàng bên dưới để mở thẳng <strong>ứng dụng Messenger</strong> (tin nhắn tóm tắt đã được <strong>tự động copy sẵn</strong>) — hệ thống sẽ tự động chào và gửi bạn bộ <strong>3 quà tặng</strong> qua Messenger ngay nhé!</p>
           <div class="action-row">
-            <a id="go-msg-btn" class="btn-primary" href="${mMeUrl}">💬 Mở Messenger Kết Nối Trinh Ngay</a>
-            <a class="btn-secondary" style="text-decoration:none;border-color:rgba(56,189,248,0.55);color:#7DD3FC;" href="${ZALO_URL}" target="_top">📱 Mở Zalo: 0906 885 584</a>
+            <a id="go-msg-btn" class="btn-primary" href="${mMeUrl}">💬 Mở Messenger Nhận Quà &amp; Kết Nối Ngay</a>
             <button id="reset-btn" class="btn-secondary" type="button">Làm lại</button>
             <span id="copied-toast" class="copied-toast">✓ Đã copy sẵn tin nhắn!</span>
           </div>
