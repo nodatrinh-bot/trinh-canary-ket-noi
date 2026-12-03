@@ -375,7 +375,8 @@
   </div>
 
   <script>
-    const MESSENGER_URL = "https://www.facebook.com/messages/t/61564885356124";
+    const PAGE_ID = "61564885356124";
+    const ZALO_URL = "https://zalo.me/0906885584";
     const chatLog = document.getElementById("chat-log");
     const answers = { background: "", priority: "", readiness: "" };
 
@@ -483,25 +484,47 @@
 • Mức sẵn sàng: ${answers.readiness}
 Nhờ Trinh chia sẻ thêm chi tiết để mình trao đổi 1:1 nhé!`;
 
+      const encodedMsg = encodeURIComponent(summaryMsg);
+      const mMeUrl = `https://m.me/${PAGE_ID}?text=${encodedMsg}`;
+      const nativeMessengerUrl = `fb-messenger://user-thread/${PAGE_ID}`;
+
       const box = appendBot(
         `✅ <strong>Hệ thống đã ghi nhận hồ sơ của anh/chị!</strong>
         <div class="result-card">
-          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để Trinh đọc thông tin &amp; hẹn trao đổi 1:1</h4>
-          <p>Bấm nút vàng bên dưới — nội dung tóm tắt nhu cầu của anh/chị đã được <strong>tự động copy sẵn</strong> để dán vào Messenger gửi Trinh ngay (sau đó Trinh sẽ chủ động alo và hướng dẫn sang Zalo + Nhóm học xây kênh ạ).</p>
+          <h4>Bước cuối cùng: Nhắn trực tiếp qua Messenger để nhận quà &amp; trao đổi 1:1</h4>
+          <p>Bấm nút vàng bên dưới để mở thẳng <strong>ứng dụng Messenger</strong> (tin nhắn tóm tắt đã được <strong>tự động copy sẵn</strong>). Hoặc bấm nút Zalo nếu tiện trao đổi trực tiếp qua Zalo ạ.</p>
           <div class="action-row">
-            <button id="go-msg-btn" class="btn-primary">💬 Mở Messenger Kết Nối Trinh Ngay</button>
-            <button id="reset-btn" class="btn-secondary">Làm lại</button>
+            <a id="go-msg-btn" class="btn-primary" href="${mMeUrl}">💬 Mở Messenger Kết Nối Trinh Ngay</a>
+            <a class="btn-secondary" style="text-decoration:none;border-color:rgba(56,189,248,0.55);color:#7DD3FC;" href="${ZALO_URL}" target="_top">📱 Mở Zalo: 0906 885 584</a>
+            <button id="reset-btn" class="btn-secondary" type="button">Làm lại</button>
             <span id="copied-toast" class="copied-toast">✓ Đã copy sẵn tin nhắn!</span>
           </div>
         </div>`
       );
 
-      document.getElementById("go-msg-btn").onclick = async () => {
+      const goBtn = document.getElementById("go-msg-btn");
+      goBtn.onclick = (e) => {
         try {
-          await navigator.clipboard.writeText(summaryMsg);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryMsg).catch(() => {});
+          }
           document.getElementById("copied-toast").style.display = "inline";
-        } catch (e) {}
-        window.open(MESSENGER_URL, "_blank");
+        } catch (err) {}
+
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile) {
+          e.preventDefault();
+          // Wake native Messenger app directly to avoid Facebook In-App Browser login screen
+          window.location.href = nativeMessengerUrl;
+          setTimeout(() => {
+            if (!document.hidden) {
+              window.location.href = mMeUrl;
+            }
+          }, 900);
+        } else {
+          goBtn.setAttribute("target", "_blank");
+          goBtn.setAttribute("rel", "noopener");
+        }
       };
       document.getElementById("reset-btn").onclick = startStep1;
     }
